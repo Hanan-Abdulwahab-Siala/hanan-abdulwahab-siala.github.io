@@ -588,3 +588,32 @@ Narrower content (larger side margins): Lower --page-max-width (for example, 960
 Navbar alignment: If you want the ABOUT / RESEARCH / ... links to line up with the same left/right edges as your sections, 
 set .nav-container { max-width: var(--page-max-width); padding: 25px var(--page-side-pad); }
 */
+
+
+
+/* Make the header stretch full width like the reference */
+.nav-container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 25px 40px; /* space from the left and right screen edges */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-name {
+    position: static; /* lets flexbox place it cleanly on the far left */
+    left: auto;
+}
+
+.nav-links {
+    margin-left: auto; /* pushes menu links to the far right */
+}
+
+/* Quick Adjustment
+To move your name and menu even closer to the screen edges, change 40px in padding: 25px 40px; to 24px or 20px.
+
+Save style.css, bump the version in index.html (e.g., style.css?v=6), and hard-refresh (Ctrl + F5 / Cmd + Shift + R). 
+*/
+
