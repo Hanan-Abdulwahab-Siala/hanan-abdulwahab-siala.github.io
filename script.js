@@ -3,8 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const navItems = document.querySelectorAll(".nav-item");
     const siteName = document.getElementById("siteName");
 
-    let isClickScrolling = false;
-    let clickScrollTimer = null;
+    let activeByClick = null;
 
     function setActiveNav(id) {
         navItems.forEach((item) => {
@@ -18,32 +17,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 1. Move the blue line immediately when a menu link is clicked
+    // 1. Clicking any menu item immediately locks the blue line onto that item
     navItems.forEach((item) => {
         item.addEventListener("click", () => {
             const targetId = item.getAttribute("href").replace("#", "");
+            activeByClick = targetId;
             setActiveNav(targetId);
-
-            isClickScrolling = true;
-            clearTimeout(clickScrollTimer);
-            clickScrollTimer = setTimeout(() => {
-                isClickScrolling = false;
-            }, 900);
         });
     });
 
-    // 2. Update the blue line while scrolling normally
+    // 2. When you manually scroll with the mouse wheel, track the section normally
+    window.addEventListener("wheel", () => {
+        activeByClick = null;
+    }, { passive: true });
+
+    window.addEventListener("touchmove", () => {
+        activeByClick = null;
+    }, { passive: true });
+
     function updateActiveOnScroll() {
-        if (isClickScrolling) return;
-
-        const scrollBottom = window.scrollY + window.innerHeight;
-        const docHeight = document.documentElement.scrollHeight;
-
-        // Only highlight CONTACT when scrolled all the way to the bottom
-        if (docHeight - scrollBottom <= 10) {
-            setActiveNav("contact");
-            return;
-        }
+        if (activeByClick) return;
 
         const navOffset = 150;
         let currentId = "about";
