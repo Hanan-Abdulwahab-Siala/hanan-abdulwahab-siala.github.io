@@ -562,6 +562,9 @@ Want different horizontal vs. vertical spacing? Keep column-gap smaller (e.g., 2
 .cards-grid {
     /* gap: 24px !important; */
     gap: 14px !important; /* try 12px for tighter, 16px for slightly looser */
+    /* if you want to specify different values, use:
+    column-gap: 12px !important;
+    row-gap: 16px !important; */
 }
 
 .cards-grid .research-card {
