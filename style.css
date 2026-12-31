@@ -542,11 +542,11 @@ Want different horizontal vs. vertical spacing? Keep column-gap smaller (e.g., 2
     color: #FFA500;
 }
 
+/* Spaces between cards */
 
-
-/* 1. Control the outer left/right framing of EVERY section */
+/* 1. Outer left/right framing */
 :root {
-    --page-max-width: 1120px; /* try 960px (tighter), 1120px (like reference), or 1280px (wider) */
+    --page-max-width: 1120px;
     --page-side-pad: 40px;
 }
 
@@ -558,9 +558,9 @@ Want different horizontal vs. vertical spacing? Keep column-gap smaller (e.g., 2
     padding: 0 var(--page-side-pad);
 }
 
-/* 2. Optional: match the reference card row look (tight gap + flat/subtle border) */
+/* 2. Space between cards (change 4px -> 24px) */
 .cards-grid {
-    gap: 4px; /* your CSS had 25px; use 16px–24px if you still want breathing room */
+    gap: 24px !important;
 }
 
 .cards-grid .research-card {
@@ -568,7 +568,7 @@ Want different horizontal vs. vertical spacing? Keep column-gap smaller (e.g., 2
     border-width: 1px;
 }
 
-/* 3. Optional: control a single section differently (e.g., Research) */
+/* 3. Research section width */
 #research .section-content {
     max-width: 1120px;
 }
@@ -579,18 +579,8 @@ Want different horizontal vs. vertical spacing? Keep column-gap smaller (e.g., 2
     }
 }
 
-/* 
-Quick Tuning Tips
-Wider content (smaller side margins): Increase --page-max-width (for example, 1280px) or lower --page-side-pad.
 
-Narrower content (larger side margins): Lower --page-max-width (for example, 960px).
-
-Navbar alignment: If you want the ABOUT / RESEARCH / ... links to line up with the same left/right edges as your sections, 
-set .nav-container { max-width: var(--page-max-width); padding: 25px var(--page-side-pad); }
-*/
-
-
-
+/* To move the name and menu even closer to the screen edges, change 40px in padding: 25px 40px; to 24px or 20px. */
 /* Make the header stretch full width like the reference */
 .nav-container {
     max-width: 100%;
@@ -611,9 +601,4 @@ set .nav-container { max-width: var(--page-max-width); padding: 25px var(--page-
     margin-left: auto; /* pushes menu links to the far right */
 }
 
-/* Quick Adjustment
-To move your name and menu even closer to the screen edges, change 40px in padding: 25px 40px; to 24px or 20px.
-
-Save style.css, bump the version in index.html (e.g., style.css?v=6), and hard-refresh (Ctrl + F5 / Cmd + Shift + R). 
-*/
 
