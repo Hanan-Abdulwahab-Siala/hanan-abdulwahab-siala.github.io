@@ -536,3 +536,50 @@ body {
     border: 2px solid #FFA500;
     color: #FFA500;
 }
+
+
+
+/* 1. Control the outer left/right framing of EVERY section */
+:root {
+    --page-max-width: 1120px; /* try 960px (tighter), 1120px (like reference), or 1280px (wider) */
+    --page-side-pad: 40px;
+}
+
+.section-content,
+.footer-content {
+    max-width: var(--page-max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--page-side-pad);
+}
+
+/* 2. Optional: match the reference card row look (tight gap + flat/subtle border) */
+.cards-grid {
+    gap: 4px; /* your CSS had 25px; use 16px–24px if you still want breathing room */
+}
+
+.cards-grid .research-card {
+    border-radius: 0;
+    border-width: 1px;
+}
+
+/* 3. Optional: control a single section differently (e.g., Research) */
+#research .section-content {
+    max-width: 1120px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --page-side-pad: 20px;
+    }
+}
+
+/* 
+Quick Tuning Tips
+Wider content (smaller side margins): Increase --page-max-width (for example, 1280px) or lower --page-side-pad.
+
+Narrower content (larger side margins): Lower --page-max-width (for example, 960px).
+
+Navbar alignment: If you want the ABOUT / RESEARCH / ... links to line up with the same left/right edges as your sections, 
+set .nav-container { max-width: var(--page-max-width); padding: 25px var(--page-side-pad); }
+*/
