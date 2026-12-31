@@ -197,10 +197,15 @@ body {
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    column-gap: 24px; /* space between cards left & right */
+    row-gap: 24px;    /* space between rows top & bottom */
     margin-top: 30px;
 }
+/*  Want even wider separation? Change 24px to 32px or 40px.
 
+Want different horizontal vs. vertical spacing? Keep column-gap smaller (e.g., 20px) and row-gap larger (e.g., 32px).
+
+*/
 .cards-grid .research-card {
     background: #fff;
     border: 2px solid #ddd;
