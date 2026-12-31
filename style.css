@@ -20,7 +20,7 @@ body {
     position: sticky;
     top: 0;
     width: 100%;
-    background-color: #F7FBFF; /*rgba(247, 244, 235, 0.95);*/
+    background-color: #F7FBFF;
     backdrop-filter: blur(8px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     z-index: 1000;
@@ -59,17 +59,17 @@ body {
 
 .nav-item:hover, .nav-item.active {
     color: #111c24;
-    border-bottom: 2px solid #0078D4; /* #c49a6c; */
+    border-bottom: 2px solid #0078D4;
 }
 
 /* Site name in navbar */
 .site-name {
     position: absolute;
-    left: 0.25px;             /* move more left (was 40px) */
+    left: 0.25px;
     font-family: Georgia, serif;
-    font-size: 0.9rem;       /* smaller (was 1.8rem) */
+    font-size: 0.9rem;
     font-weight: 500;
-    color: #0078D4; /* #111c24; */
+    color: #0078D4;
     opacity: 0;
     pointer-events: none;
     transition: opacity .3s ease;
@@ -88,24 +88,25 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    scroll-margin-top: 90px;
+    scroll-margin-top: 115px;
 }
 
+/* Restored to your original full-width inner container */
 .section-content {
-    max-width: 1100px;
+    max-width: 100%;
     width: 100%;
     margin: 0 auto;
     padding: 0 40px;
 }
 
 /* Section Backgrounds */
-.bg-about    { background-color: #E6F0FA; } /* soft sky blue */
-.bg-research { background-color: #DCEAF7; } /* pale steel blue */
-.bg-news     { background-color: #F0F8FF; } /* alice blue */
-.bg-papers   { background-color: #EDF6FB; } /* light azure */
-.bg-team     { background-color: #E3F2FD; } /* very light blue */
-.bg-sdg      { background-color: #F7FBFF; } /* off-white blue tint */
-.bg-cv       { background-color: #E6F0FA; } /* same as about */
+.bg-about    { background-color: #E6F0FA; }
+.bg-research { background-color: #DCEAF7; }
+.bg-news     { background-color: #F0F8FF; }
+.bg-papers   { background-color: #EDF6FB; }
+.bg-team     { background-color: #E3F2FD; }
+.bg-sdg      { background-color: #F7FBFF; }
+.bg-cv       { background-color: #E6F0FA; }
 
 /* Profile Grid */
 .profile-grid {
@@ -144,18 +145,11 @@ body {
     border-color: rgba(255, 255, 255, 0.1);
 }
 
-/*
-#1B3A57 → balanced, professional, and suitable for academic reports or journals.
-#0B1F3A → deepest and most formal; looks like traditional navy.
-#12355B → slightly cleaner and more modern; good for presentations.
-#244A73 → lighter and friendlier while still professional.
-*/
-
 /* Typography */
 .section-subtitle {
     font-family: sans-serif;
     font-size: 0.72rem;
-    color: #0078D4; /* #c49a6c; */
+    color: #0078D4;
     letter-spacing: 1.5px;
     font-weight: bold;
     margin-bottom: 12px;
@@ -201,44 +195,44 @@ body {
 
 /* Research Cards */
 .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
 }
 
 .cards-grid .research-card {
-  background: #fff;
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  padding: 20px;
-  box-sizing: border-box;
-  font-family: 'Georgia', serif;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #444;
-  cursor: pointer;
-  transition: transform 0.3s ease,
-              border-color 0.3s ease,
-              box-shadow 0.3s ease;
+    background: #fff;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #444;
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 .cards-grid .research-card h3 {
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: #111c24;
-  margin-bottom: 12px;
-  font-family: 'Georgia', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #111c24;
+    margin-bottom: 12px;
+    font-family: 'Georgia', serif;
 }
 
 .cards-grid .research-card p {
-  margin-bottom: 8px;
+    margin-bottom: 8px;
 }
 
 .cards-grid .research-card:hover {
-  border-color: #FFA500;
-  transform: translateY(-5px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: #FFA500;
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
 /* Inline List */
@@ -252,11 +246,11 @@ body {
 
 .news-item .date, .list-item strong {
     width: 140px;
-    color: #0078D4; /* #c49a6c; */
+    color: #0078D4;
     flex-shrink: 0;
 }
 
-/* Education / CV Two-Column Timeline (matches bg-cv palette) */
+/* Education / CV Two-Column Timeline */
 .cv-timeline {
     border-top: 1px solid rgba(17, 28, 36, 0.14);
     margin-top: 24px;
@@ -310,12 +304,13 @@ body {
     padding: 80px 40px;
     display: flex;
     justify-content: center;
-    scroll-margin-top: 90px;
+    scroll-margin-top: 115px;
 }
 
 .footer-content {
-    max-width: 1100px;
+    max-width: 100%;
     width: 100%;
+    padding: 0 40px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -344,8 +339,6 @@ body {
 }
 
 /* --- BibBase Styling --- */
-
-/* Toolbar (two menus) */
 .bibbase_grouping {
     display: flex;
     gap: 20px;
@@ -364,7 +357,6 @@ body {
     cursor: pointer;
 }
 
-/* Actions menu (Expand/Collapse, Download, RSS) */
 .bibbase_actions {
     display: flex;
     gap: 15px;
@@ -372,7 +364,7 @@ body {
 }
 
 .bibbase_actions a {
-    color: #0078D4; /* #c49a6c; */
+    color: #0078D4;
     text-decoration: none;
     font-weight: bold;
 }
@@ -381,7 +373,6 @@ body {
     text-decoration: underline;
 }
 
-/* Group headers (e.g., 2026 (2)) */
 .bibbase_group {
     font-size: 1.1rem;
     font-weight: bold;
@@ -390,7 +381,6 @@ body {
     margin-bottom: 10px;
 }
 
-/* Publication entries */
 .bibbase_paper {
     margin-bottom: 1.2rem;
     font-size: 0.95rem;
@@ -399,7 +389,7 @@ body {
 }
 
 .bibbase_paper a {
-    color: #0078D4; /* #c49a6c; */
+    color: #0078D4;
     font-weight: bold;
     text-decoration: none;
     margin-left: 8px;
@@ -444,7 +434,7 @@ body {
     background-color: #E6F0FA;
 }
 
-/* SDG icon + text block */
+/* SDG Section */
 .sdg-item {
     display: flex;
     align-items: center;
@@ -476,7 +466,6 @@ body {
     font-size: 1rem;
 }
 
-/* Main SDG description text */
 .sdg-description {
     font-size: 1rem;
     line-height: 1.6;
@@ -486,7 +475,7 @@ body {
     max-width: none;
 }
 
-/* ===== Footer Section ===== */
+/* Footer Icons */
 .footer-icons {
     display: flex;
     justify-content: center;
@@ -521,7 +510,7 @@ body {
     transform: scale(1.1);
 }
 
-/* ===== Icons Under Image Section ===== */
+/* Icons Under Image Section */
 .icon-btn {
     display: inline-flex;
     align-items: center;
